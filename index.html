@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IronWave Logistics</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-size:14px;
+cursor:pointer;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+section{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+.hero{
+background:url("https://images.unsplash.com/photo-1504215680853-026ed2a45def") center/cover;
+padding:120px 30px;
+text-align:center;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+button{
+background:#38bdf8;
+border:none;
+padding:12px 18px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border:none;
+border-radius:4px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:10px;
+border-radius:8px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+}
+
+footer{
+background:#020617;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+.form-section{
+background:#1e293b;
+padding:20px;
+margin-bottom:20px;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">IronWave Logistics</div>
+
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('track')">Track</a>
+<a onclick="showPage('services')">Services</a>
+<a onclick="showPage('shipment')">Create Shipment</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('contact')">Contact</a>
+<a onclick="showPage('admin')">Admin</a>
+</nav>
+
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<div class="hero">
+
+<h1>Fast, Reliable, Global Shipping Solutions</h1>
+
+<p>IronWave Logistics delivers packages worldwide using air, sea and road transportation.</p>
+
+<input placeholder="Enter Tracking Number">
+
+<button onclick="showPage('track')">Track Package</button>
+
+</div>
+
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Air Freight</h3>
+<p>Fast international cargo delivery by aircraft.</p>
+</div>
+
+<div class="card">
+<h3>Sea Freight</h3>
+<p>Bulk shipping through cargo ships.</p>
+</div>
+
+<div class="card">
+<h3>Road Transport</h3>
+<p>Reliable domestic trucking delivery.</p>
+</div>
+
+<div class="card">
+<h3>Express Delivery</h3>
+<p>Urgent package delivery worldwide.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TRACK PAGE -->
+
+<section id="track">
+
+<h2>Track Shipment</h2>
+
+<input id="trackInput" placeholder="Enter Tracking Number">
+
+<button onclick="trackShipment()">Track Shipment</button>
+
+<div id="trackingResult"></div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2>Our Logistics Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Air Freight</h3>
+<p>Fast global cargo transport.</p>
+</div>
+
+<div class="card">
+<h3>Sea Freight</h3>
+<p>Heavy cargo transportation by sea.</p>
+</div>
+
+<div class="card">
+<h3>Road Transport</h3>
+<p>Reliable truck delivery.</p>
+</div>
+
+<div class="card">
+<h3>Express Delivery</h3>
+<p>Urgent package shipment.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SHIPMENT PAGE -->
+
+<section id="shipment">
+
+<h2>Create Shipment</h2>
+
+<div class="form-section">
+
+<h3>Sender Information</h3>
+
+<input placeholder="Sender Name">
+<input placeholder="Phone">
+<input placeholder="Email">
+<input placeholder="Address">
+<input placeholder="City">
+<input placeholder="Country">
+
+</div>
+
+<div class="form-section">
+
+<h3>Receiver Information</h3>
+
+<input placeholder="Receiver Name">
+<input placeholder="Phone">
+<input placeholder="Email">
+<input placeholder="Address">
+<input placeholder="City">
+<input placeholder="Country">
+
+</div>
+
+<div class="form-section">
+
+<h3>Package Information</h3>
+
+<select>
+<option>Document</option>
+<option>Parcel</option>
+<option>Cargo</option>
+</select>
+
+<input placeholder="Weight (kg)">
+<input placeholder="Package Description">
+
+</div>
+
+<div class="form-section">
+
+<h3>Shipping Method</h3>
+
+<select>
+<option>Air Freight</option>
+<option>Sea Freight</option>
+<option>Road Transport</option>
+<option>Express Delivery</option>
+</select>
+
+</div>
+
+<button onclick="createShipment()">Create Shipment</button>
+
+<p id="shipmentResult"></p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2>About IronWave Logistics</h2>
+
+<p>
+
+IronWave Logistics provides reliable shipping services across the world.
+Our mission is to deliver packages safely and on time.
+
+</p>
+
+<h3>Our Values</h3>
+
+<ul>
+
+<li>Integrity</li>
+<li>Speed</li>
+<li>Security</li>
+<li>Customer Satisfaction</li>
+
+</ul>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<input placeholder="Name">
+<input placeholder="Email">
+<input placeholder="Phone">
+
+<textarea placeholder="Message"></textarea>
+
+<button>Send Message</button>
+
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin">
+
+<h2>Admin Login</h2>
+
+<input id="adminUser" placeholder="Username">
+
+<input id="adminPass" type="password" placeholder="Password">
+
+<button onclick="adminLogin()">Login</button>
+
+<p id="adminStatus"></p>
+
+</section>
+
+<footer>
+
+<p>© 2026 IronWave Logistics</p>
+
+<p>Email: support@ironwave.com</p>
+
+</footer>
+
+<script>
+
+function showPage(page){
+
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active")
+})
+
+document.getElementById(page).classList.add("active")
+
+}
+
+function generateTracking(){
+
+return "IWX-"+Math.floor(Math.random()*900000+100000)
+
+}
+
+function createShipment(){
+
+let code = generateTracking()
+
+document.getElementById("shipmentResult").innerHTML =
+"Shipment Created Successfully<br>Tracking Number: <b>"+code+"</b>"
+
+localStorage.setItem(code,"Shipment Created")
+
+}
+
+function trackShipment(){
+
+let code=document.getElementById("trackInput").value
+
+let status=localStorage.getItem(code)
+
+if(status){
+
+document.getElementById("trackingResult").innerHTML=
+
+"<h3>Status: "+status+"</h3>"
+
+}
+
+else{
+
+document.getElementById("trackingResult").innerHTML=
+
+"Tracking number not found."
+
+}
+
+}
+
+function adminLogin(){
+
+let u=document.getElementById("adminUser").value
+
+let p=document.getElementById("adminPass").value
+
+if(u=="admin" && p=="1234"){
+
+document.getElementById("adminStatus").innerHTML="Login Successful"
+
+}
+
+else{
+
+document.getElementById("adminStatus").innerHTML="Wrong Login"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
